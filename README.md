@@ -1,5 +1,7 @@
 # pricklypair
 
+**Naming invariant:** spell the product `pricklypair` in lowercase in all source, API surfaces, documentation and published copy.
+
 Private product and research repository of **colony.technology**.
 
 **One authorization interface for many separate keys, any finite permission graph, and many credential surfaces.** The experience is a single API request for humans, AI agents and infrastructure. Independent signers check the complete operation and policy before producing a standard per-protocol signature and a portable proof receipt.

@@ -1,6 +1,6 @@
 # pricklypair | product and engineering cursor
 Updated: 2026-11-21. Owner: colony principal engineering lane.
-Repo: https://github.com/colony-technology/pricklypair (PRIVATE). Branch: main.
+Repo: https://github.com/colony-technology/pricklypair (PRIVATE). Branch: main. Naming invariant: `pricklypair` is always lowercase across code, copy and receipts.
 
 ## Intent
 Replace manual air-gap approval and fragmented credential workflows with one verifiable authorization interface spanning many key groups, nested human/agent/device permissions, Bitcoin, passkeys, password managers, legacy OTP, CI signing and infrastructure. Specify and measure the security model against existing online signing and credential products.
