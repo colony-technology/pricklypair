@@ -3,6 +3,22 @@ Status: SPECIFICATION ONLY. There is no production endpoint.
 
 Transport: HTTPS for public requests and mutually authenticated channels between independent signers. Requests are versioned canonical bytes with idempotency keys, tenant-scoped identity, signer-group epochs and strict size limits.
 
+## GET /v1/worlds/{world_id}/public
+
+Return a freely copyable, versioned public coordinate with world ID, policy commitment, public key-group metadata, operation hashes, audience, recipient session, expiry and nonce. It contains no usable bearer authority. Sensitive operation content may be disclosed separately.
+
+## POST /v1/worlds/{world_id}/sessions
+
+Issue a fresh operation-specific session, authenticated to a relying-party origin or independently checked service identity. Bind account, caller, current policy epoch, exact operation bytes, intended and independently decoded effect, a one-use nonce, receiver identity and expiry. Real transport must authenticate and bind the receiver, not trust a caller-supplied string.
+
+## POST /v1/worlds/{world_id}/witnesses
+
+Accept operation-bound WebAuthn assertions, device signatures and eventually verified quantum-token results. Check each source protocol's actual transcript: challenge, relying-party scope, origin, presence/verification, intended operation, fresh nonce, receiver binding and factor uniqueness. Public coordinates cannot authorize alone. A convenience mode that issues a short-lived delegated session has separate bearer-token risks; strict physical-root mode issues no standing bearer authority.
+
+## GET /v1/worlds/{world_id}/quantum-policy-plan
+
+Research-only access compiler output: minimal winning groups, quantum no-cloning compatibility, separately minted quantum-state sectors, and mirrored minimal device outage sets. This is a mathematical plan, not quantum hardware or a certified signer.
+
 ## POST /v1/key-groups
 
 Input: tenant, keyspace, cryptographic suite, t-of-n threshold, participant identities with independent administration, approved policy hash, recovery and revocation contract. DKG across independent signer hosts creates shares. Output: `key_id`, `public_key`, `epoch`, `participant_commitments`, `dkg_receipt`. No signing until DKG verifies.

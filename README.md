@@ -21,6 +21,9 @@ Each tenant can register arbitrarily many separately scoped key groups. Nested p
 ## Repository
 
 - [docs/PRIMITIVE.md](docs/PRIMITIVE.md): mirrored semantic seam and cryptographic separation
+- [docs/PUBLIC-STATE.md](docs/PUBLIC-STATE.md): copyable public world coordinates, fresh physical witnesses and remote verifier sockets
+- [docs/PHYSICAL-ROOT.md](docs/PHYSICAL-ROOT.md): physical factor rules, mirror failure dual, and session threat model
+- [docs/QUANTUM-AUTHORITY.md](docs/QUANTUM-AUTHORITY.md): compiler for arbitrary permissions into no-cloning-compatible quantum sectors
 - [docs/SURFACES.md](docs/SURFACES.md): agents, Bitcoin, passkeys/FIDO, password managers, TOTP, release signing and machine identity
 - [docs/BITCOIN-BIP.md](docs/BITCOIN-BIP.md): Taproot/PSBT compatibility, signer rules and possible future BIP
 - [docs/API.md](docs/API.md): versioned universal API (proposed, not deployed)
@@ -28,12 +31,23 @@ Each tenant can register arbitrarily many separately scoped key groups. Nested p
 - [docs/MARKET.md](docs/MARKET.md): first-party competitor evidence and price anchors
 - [docs/GO-TO-MARKET.md](docs/GO-TO-MARKET.md): buyers, offers and 30-day distribution gates
 - [examples/authority_fabric.py](examples/authority_fabric.py): executable multi-key authority fixture
+- [examples/public_sync_socket.swift](examples/public_sync_socket.swift): real Ed25519 signatures, public copyable state, emulated physical devices and an operation-bound remote session
+- [examples/physical_root_gate.swift](examples/physical_root_gate.swift): real Ed25519 signature checks under several physical-device policies, with emulated hardware
+- [research/dual_access_lattice.py](research/dual_access_lattice.py): exhaustive security/availability mirror over 189 monotone access structures
+- [research/quantum_access_compiler.py](research/quantum_access_compiler.py): minimally partition policies into no-cloning-compatible quantum-state sectors
+- [research/qss_2of3_f5.py](research/qss_2of3_f5.py): standard 2-of-3 quantum-state-sharing simulator, all single-share and decoder checks
 - [research/MIRROR-SEAM-001.md](research/MIRROR-SEAM-001.md): prior finite model receipts and research lineage
 - [CURRENT.md](CURRENT.md): verified status, owner and next cursor
 
 ## Observed reference execution
 
-Run `python3 examples/authority_fabric.py`. The in-repository model passes 4 separate key groups, 2 individual authorizations, 1 atomic two-key authorization, 6 adversarial rejection cases, distinct-actor quorum enforcement and 2,728 exact mirror-index involution checks. It emits **no cryptographic signature**; signer approvals are simulated inputs. The earlier Chat sandbox toy includes 450 finite-field example threshold signatures and is described separately in MIRROR-SEAM-001.
+Run `python3 examples/authority_fabric.py`. The in-repository model passes 4 separate key groups, 2 individual authorizations, 1 atomic two-key authorization, 6 adversarial rejection cases, distinct-actor quorum enforcement and 2,728 exact mirror-index involution checks. It emits **no cryptographic signature**; signer approvals are simulated inputs. An earlier Chat research note described 450 toy finite-field signatures, but its executable and receipt were not reproduced in this repository; those historical numbers are excluded from the current acceptance record.
+
+## Research receipt: public synchronization and quantum access
+
+The new `public_sync_socket.swift` reference sends an identical 467-byte public coordinate to multiple hypothetical clients and verifies that no authorization follows from the coordinate itself. Fresh operation-bound Ed25519 device signatures allow an approved session; eleven invalid requests are rejected. Its hardware and receiver-channel identity are simulated and must be verified on real authenticators.
+
+The quantum-permission compiler checked all 189 nonconstant monotone policies on up to four devices, providing a no-cloning-compatible decomposition. The q=5 2-of-3 quantum secret sharing state-vector simulator verified 75 single-share independence equations and 15 coherent decoder equations. This is conventional quantum secret sharing mathematics composed into a new product research design, with no quantum hardware yet.
 
 ## Product gate
 

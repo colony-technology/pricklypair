@@ -1,6 +1,6 @@
 # MIRROR-SEAM-001 | recovered math model and composition
 
-Original research created in Chat internal sandbox, 2026-11-21. The conversation artifacts contain a 2-of-3 finite-group Schnorr model with 450 accepted test signatures and deterministic mirror checks. This private repository carries a separate policy-fabric reference in examples/authority_fabric.py.
+Earlier Chat research notes described a 2-of-3 finite-group Schnorr model and 450 accepted demonstration signatures. The standalone executable and output are not present in this repository; the historical counts are UNVERIFIED here and must not be treated as acceptance proof. The repository instead includes reproducible independently executed reference models.
 
 ### Existing research
 
