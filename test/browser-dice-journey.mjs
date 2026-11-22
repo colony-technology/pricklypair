@@ -7,7 +7,7 @@ import {once} from 'node:events';
 import assert from 'node:assert/strict';
 import {openStore,initWorld,invite} from '../src/store.mjs';
 import {createWorker} from '../src/server.mjs';
-const {chromium}=await import('file:///Users/justinmebes/Developer/colony-site/node_modules/playwright/index.mjs');
+const pw=process.env.PRICKLYPAIR_PLAYWRIGHT_MODULE;const {chromium}=await import(pw?'file://'+pw:'playwright');
 const folder=mkdtempSync(join(tmpdir(),'pricklypair-dice-browser-'));
 const db=openStore(folder);
 initWorld(db,'dice browser test');

@@ -10,9 +10,8 @@ import assert from 'node:assert/strict';
 import { openStore, initWorld, invite, createSession } from '../src/store.mjs';
 import { createWorker } from '../src/server.mjs';
 
-const playwrightPath = process.env.PRICKLYPAIR_PLAYWRIGHT_MODULE ||
-  '/Users/justinmebes/Developer/colony-site/node_modules/playwright/index.mjs';
-const { chromium } = await import('file://' + playwrightPath);
+const playwrightPath = process.env.PRICKLYPAIR_PLAYWRIGHT_MODULE;
+const { chromium } = await import(playwrightPath ? 'file://' + playwrightPath : 'playwright');
 const root = mkdtempSync(join(tmpdir(), 'pricklypair-browser-'));
 const db = openStore(root);
 initWorld(db, 'browser e2e');
