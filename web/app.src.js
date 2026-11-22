@@ -77,11 +77,27 @@ function diceInput() {
   input.name = 'dice-rolls';
   workspace.append(label, input);
   appendText('Roll a fair six-sided die at least 50 times. Enter digits 1–6 only. The sequence remains in this browser. Keep it private and preserve your own offline backup.', 'fine');
+  const counter = appendText('0 of 50 rolls · 50 more needed', 'fine');
+  counter.setAttribute('aria-live', 'polite');
+  input.addEventListener('input', () => {
+    const rolls = input.value.replace(/[\\s-]/g, '');
+    if (/[^1-6]/.test(rolls)) {
+      counter.textContent = 'Use only digits 1–6. Spaces and hyphens are optional.';
+      return;
+    }
+    counter.textContent = rolls.length < 50
+      ? `${rolls.length} of 50 rolls · ${50 - rolls.length} more needed`
+      : rolls.length <= 150
+        ? `${rolls.length} rolls · ready to enroll`
+        : `${rolls.length} rolls · maximum 150`;
+  });
   return input;
 }
 function normalizedRolls(input) {
   const value = input.value.replace(/[\s-]/g, '');
-  if (!/^[1-6]{50,150}$/.test(value)) throw new Error('Enter 50–150 fair dice results using digits 1–6.');
+  if (!/^[1-6]*$/.test(value)) throw new Error('Dice rolls must contain only digits 1–6.');
+  if (value.length < 50) throw new Error(`${value.length} valid rolls entered; ${50 - value.length} additional fair dice rolls needed.`);
+  if (value.length > 150) throw new Error('Maximum 150 dice rolls.');
   return value;
 }
 async function dicePrivateKey(rolls, saltText) {

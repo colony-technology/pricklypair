@@ -1,10 +1,10 @@
 #!/bin/sh
-# pricklypair 0.1.0 / self-hosted installer
+# pricklypair 0.2.1 / self-hosted installer
 # Works without root. All application state stays under the operator account.
 set -eu
 umask 077
-VERSION='0.2.0'
-PACKAGE_SHA256='0d583a7832a5150a61e41eaf4d47914b0d1aefe45472e2ba85c12f2d046a9bf3'
+VERSION='0.2.1'
+PACKAGE_SHA256='e33f19f00d7f50dc99b085797f9c7cf7b39b258973a687912a94c773a4b8e864'
 BASE_URL="${PRICKLYPAIR_DOWNLOAD_BASE:-https://colony.technology/pricklypair}"
 PREFIX="${PRICKLYPAIR_PREFIX:-${HOME:?}/.local/share/pricklypair}"
 BIN="${PRICKLYPAIR_BIN:-${HOME:?}/.local/bin}"
