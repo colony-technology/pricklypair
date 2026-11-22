@@ -1,7 +1,7 @@
 {
   "name": "pricklypair",
   "version": "0.2.1",
-  "description": "Self-hosted, invitation-based authorization socket",
+  "description": "FIDO, passkey and dice checkpoints; operation approvals; agent grants",
   "scripts": {
     "test": "node --test test/*.test.mjs",
     "build": "node scripts/build.mjs",
@@ -14,7 +14,7 @@
   "author": "",
   "license": "UNLICENSED",
   "type": "module",
-  "homepage": "https://github.com/colony-technology/pricklypair#readme",
+  "homepage": "https://colony.technology/pricklypair",
   "dependencies": {
     "@noble/ed25519": "3.2.0",
     "@noble/hashes": "2.4.0",
@@ -28,7 +28,6 @@
   "bin": {
     "pricklypair": "./bin/pricklypair.js"
   },
-  "private": true,
   "engines": {
     "node": ">=22.0.0"
   },

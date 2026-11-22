@@ -1,5 +1,12 @@
 # pricklypair
 
+`npx pricklypair` · `brew install colony-technology/tap/pricklypair`
+
+$7/month: https://buy.stripe.com/dRmcN491I2kf2bM2RB6c00c
+
+Source: https://github.com/colony-technology/pricklypair
+
+
 **Naming invariant:** spell the product `pricklypair` in lowercase in all source, API surfaces, documentation and published copy.
 
 Public, inspectable source for the **colony.technology** pricklypair product. The repository contains experimental security code, reproducible checks and source receipts.
