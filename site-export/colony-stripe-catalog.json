@@ -8,5 +8,7 @@
   "productCreated": true,
   "priceCreated": true,
   "charged_customers": 0,
-  "checkout_enabled": false
+  "checkout_enabled": true,
+  "payment_link": "https://buy.stripe.com/dRmcN491I2kf2bM2RB6c00c",
+  "payment_link_live_since": "2026-11-22T04:40Z"
 }
