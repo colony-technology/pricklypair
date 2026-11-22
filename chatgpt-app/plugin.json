@@ -1,0 +1,44 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "pricklypair",
+  "version": "0.1.0",
+  "description": "pricklypair is a self-hosted, invitation-based physical authorization socket. One link, multiple checkpoints, no signup.",
+  "author": {
+    "name": "colony.technology",
+    "email": "info@colony.technology",
+    "url": "https://colony.technology"
+  },
+  "homepage": "https://colony.technology/pricklypair",
+  "repository": "https://github.com/colony-technology/pricklypair",
+  "license": "UNLICENSED",
+  "keywords": [
+    "authorization",
+    "passkeys",
+    "security"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "pricklypair",
+        "shortDescription": "Physically approve exact agent operations on your own worker.",
+        "longDescription": "Request, inspect, use and revoke bounded authorization grants, approved with your own FIDO key, passkey or dice checkpoint.",
+        "developerName": "colony.technology",
+        "category": "Productivity",
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
+        "websiteURL": "https://colony.technology/pricklypair",
+        "privacyPolicyURL": "https://colony.technology/privacy",
+        "termsOfServiceURL": "https://colony.technology/terms",
+        "defaultPrompt": [
+          "Ask pricklypair for permission to read account:sample.",
+          "Show my connected pricklypair grants."
+        ],
+        "brandColor": "#191918",
+        "composerIcon": "./assets/icon.svg",
+        "logo": "./assets/logo.png"
+      }
+    }
+  }
+}

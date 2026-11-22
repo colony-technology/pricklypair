@@ -1,0 +1,24 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "pricklypair-chatgpt",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-11-21",
+  "compatibility_flags": [
+    "global_fetch_strictly_public"
+  ],
+  "routes": [
+    {
+      "pattern": "pricklypair.colony.technology",
+      "custom_domain": true
+    }
+  ],
+  "kv_namespaces": [
+    {
+      "binding": "OAUTH_KV",
+      "id": "ae06bd35e1844063bf25e8ab5ad8cba5"
+    }
+  ],
+  "observability": {
+    "enabled": true
+  }
+}

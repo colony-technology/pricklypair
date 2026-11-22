@@ -9,7 +9,7 @@ import { generateRegistrationOptions, verifyRegistrationResponse,
          generateAuthenticationOptions, verifyAuthenticationResponse } from '@simplewebauthn/server';
 import { openStore, home, now, random, digest, b64, unb64, world, activeFactors,
          publicFactor, finishSession, validateOrigin } from './store.mjs';
-import {ensureAgentTables, evaluateDelegation, requestAgentGrant, redeemAgentGrant} from './delegation.mjs';
+import {ensureAgentTables, evaluateDelegation, requestAgentGrant, redeemAgentGrant, manageAgentGrants} from './delegation.mjs';
 
 const path = dirname(fileURLToPath(import.meta.url));
 const assets = join(path, '..', 'web');
@@ -129,6 +129,14 @@ async function api(db, req, url, res) {
   if (pathname === '/api/agents/invoke' && req.method === 'POST') {
     const input = await bodyJson(req);
     return reply(res, 200, evaluateDelegation(db, input.payload, input.signature));
+  }
+  if (pathname === '/api/agents/grants' && req.method === 'POST') {
+    try { return reply(res, 200, manageAgentGrants(db, await bodyJson(req), 'list')); }
+    catch (e) { throw httpError(403, e.message); }
+  }
+  if (pathname === '/api/agents/revoke' && req.method === 'POST') {
+    try { return reply(res, 200, manageAgentGrants(db, await bodyJson(req), 'revoke')); }
+    catch (e) { throw httpError(403, e.message); }
   }
   const matchInvite = pathname.match(/^\/api\/invites\/([A-Za-z0-9_-]{43})(?:\/([\w-]+))?$/);
   if (matchInvite) {

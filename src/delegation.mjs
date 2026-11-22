@@ -70,6 +70,10 @@ export function ensureAgentTables(db){
       request_nonce TEXT NOT NULL,session_id TEXT NOT NULL REFERENCES sessions(id),
       redeemed INTEGER NOT NULL DEFAULT 0,
       UNIQUE(world_id,public_key,request_nonce)
+    );
+    CREATE TABLE IF NOT EXISTS agent_management_nonces(
+      public_key TEXT NOT NULL, nonce TEXT NOT NULL,
+      created INTEGER NOT NULL, PRIMARY KEY(public_key,nonce)
     );`);
 }
 export function grant(db,{public_key,scope,audience='pricklypair',ttl=86400,max_uses=100,approval_session=null}){
@@ -170,6 +174,43 @@ export function redeemAgentGrant(db,{request_id,nonce,issued_at,signature}){
     return output;
   }catch(e){db.exec('ROLLBACK');throw e;}
 }
+// Management is limited to delegations physically approved for this signing key.
+// Management signatures cannot authorize another agent or access another user's grants.
+export function manageAgentGrants(db, input, verb) {
+  if (!['list', 'revoke'].includes(verb)) throw Error('Invalid management operation');
+  const {public_key,nonce,issued_at,signature,delegation_id}=input||{};
+  requireKey(public_key,'ed25519');
+  if (!/^[A-Za-z0-9_-]{32}$/.test(nonce||'') ||
+      !Number.isSafeInteger(issued_at) || Math.abs(now()-issued_at)>90 ||
+      (verb==='revoke' && (typeof delegation_id!=='string'||delegation_id.length>64)))
+    throw Error('Invalid management identity or freshness');
+  const payload=verb==='list'
+    ? {kind:'list-agent-grants',public_key,nonce,issued_at}
+    : {kind:'revoke-agent-grant',public_key,delegation_id,nonce,issued_at};
+  if (!verifyAction(public_key,payload,signature))
+    throw Error('Management signature rejected');
+  db.exec('BEGIN IMMEDIATE');
+  try {
+    const known=db.prepare('SELECT 1 AS yes FROM delegations WHERE public_key=? LIMIT 1').get(public_key);
+    if (!known) throw Error('Unknown delegation signing identity');
+    db.prepare('INSERT INTO agent_management_nonces(public_key,nonce,created) VALUES(?,?,?)')
+      .run(public_key,nonce,now());
+    let result;
+    if (verb==='list') {
+      result={grants:db.prepare(`SELECT id,scope,audience,expires,max_uses,used,revoked,created
+        FROM delegations WHERE public_key=? ORDER BY created DESC LIMIT 100`).all(public_key)
+        .map(x=>({...x,scope:JSON.parse(x.scope)}))};
+    } else {
+      const changed=db.prepare('UPDATE delegations SET revoked=1 WHERE id=? AND public_key=? AND revoked=0')
+        .run(delegation_id,public_key);
+      if (changed.changes!==1) throw Error('Grant not owned by identity or already revoked');
+      result={status:'revoked',grant_id:delegation_id};
+    }
+    db.exec('COMMIT');
+    return result;
+  } catch(e) { db.exec('ROLLBACK'); throw e; }
+}
+
 export function listGrants(db){
   return db.prepare('SELECT id,scope,audience,expires,max_uses,used,revoked,created,approval_session FROM delegations ORDER BY created DESC').all()
     .map(x=>({...x,scope:JSON.parse(x.scope)}));
