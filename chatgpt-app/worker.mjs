@@ -3,7 +3,7 @@ import { createMcpHandler, getMcpAuthContext } from 'agents/mcp/server';
 import { McpServer } from '@modelcontextprotocol/server';
 import { z } from 'zod';
 import { terminal, line, escape, scriptSource } from './shell.mjs';
-import { newIdentity, requestGrant, redeemGrant, invokeGrant, listOwnedGrants, revokeOwnedGrant, normalizeOrigin } from './delegation.mjs';
+import { newIdentity, requestGrant, redeemGrant, invokeGrant, listOwnedGrants, revokeOwnedGrant, normalizeOrigin, b64 } from './delegation.mjs';
 
 const scope='pricklypair';
 const json=(x)=>({content:[{type:'text',text:JSON.stringify(x)}]});
@@ -113,7 +113,7 @@ const defaultHandler={
     if (path==='/.well-known/openai-apps-challenge' && env.OPENAI_CHALLENGE_TOKEN)
       return new Response(env.OPENAI_CHALLENGE_TOKEN,{headers:{'Content-Type':'text/plain; charset=utf-8'}});
     if (path==='/' && request.method==='GET')
-      return html(line('pricklypair / colony.technology')+line('Physical permission for exact agent operations.')+line('MCP /mcp')+line('OAuth /authorize /oauth/token /oauth/register')+line('Your checkpoint remains on your self-hosted worker.'));
+      return html(line('pricklypair | ᑕ.')+line('MCP /mcp')+line('OAuth /authorize /oauth/token /oauth/register'));
     if (path!=='/authorize')
       return new Response('Not found',{status:404});
     const oauth=env.OAUTH_PROVIDER;
@@ -172,7 +172,8 @@ const defaultHandler={
         const approved=await oauth.approveConsent(request,handle,{scope:[scope]});
         const completed=await oauth.completeAuthorization({
           request:approved.request,
-          userId:pair.origin+'#'+pair.identity.public_key,
+          userId:'p_'+b64(new Uint8Array(await crypto.subtle.digest('SHA-256',
+            new TextEncoder().encode(pair.origin+'#'+pair.identity.public_key)))),
           metadata:{},
           scope:approved.request.scope,
           props:{origin:pair.origin,private_key:pair.identity.private_key,

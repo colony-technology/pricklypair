@@ -28,7 +28,7 @@ export function terminal(body, headers={}) {
   const source = `<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>pricklypair / colony.technology</title>
+<title>pricklypair | ᑕ.</title>
 <style>
 @font-face{font-family:"Space Mono";src:url("/space-mono-latin-400.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap;}
 :root{--paper:#fff;--ink:#000;}
@@ -56,7 +56,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
   return new Response(source, {headers:{
     'Content-Type':'text/html; charset=utf-8',
     'Cache-Control':'no-store',
-    'Content-Security-Policy':"default-src 'none'; font-src 'self'; style-src 'unsafe-inline'; script-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'",
+    'Content-Security-Policy':"default-src 'none'; font-src 'self'; style-src 'unsafe-inline'; script-src 'self'; form-action 'self' https://chatgpt.com; frame-ancestors 'none'; base-uri 'none'",
     'X-Content-Type-Options':'nosniff','X-Frame-Options':'DENY','Referrer-Policy':'no-referrer',
     ...headers
   }});

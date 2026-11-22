@@ -39,7 +39,7 @@ export async function workerPost(origin,path,body,{allowLocal=false,fetcher=fetc
   const base=normalizeOrigin(origin,{allowLocal});
   if (!/^\/api\/agents\/(request|redeem|invoke|grants|revoke)$/.test(path))
     throw Error('Unrecognized pricklypair agent route');
-  const response=await fetcher(base+path,{method:'POST',redirect:'error',
+  const response=await fetcher(base+path,{method:'POST',redirect:'manual',
     headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(body),
     signal:AbortSignal.timeout(10000)});
   if (!response.ok) {
