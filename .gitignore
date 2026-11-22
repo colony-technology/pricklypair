@@ -8,3 +8,15 @@ __pycache__/
 *.seed
 *.secret
 .DS_Store
+node_modules/
+releases/
+site-export/public/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.db
+.DS_Store
+# Operator-only Stripe account diagnostics and duplicate generated lockfile
+scripts/stripe-audit.mjs
+scripts/stripe-rollback-wrong-account.mjs
+package-lock.json

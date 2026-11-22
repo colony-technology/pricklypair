@@ -1,42 +1,56 @@
-# pricklypair | customer, pricing, and distribution program
-Date: 2026-11-21. Research/pre-launch. Zero paid customers and zero production users verified.
+# pricklypair | universal product and commercial cursor
+Date: 2026-11-21. Single price set by owner. Private development and real public software installer, no customer payments accepted through this worker yet.
 
-## Primary job
+## Product
 
-Replace manual transfer of requests between isolated signing devices, human approval tools and credential managers with **one typed, independently checked authorization interface**. The economic counterfactual is time and error from manual air-gapped approval, credential fragmentation, and brittle agent-to-human workflow. Existing online MPC custody, KMS, authenticator and password-manager platforms remain substitutes, integrations and potential partners. Do not claim monopoly without empirical comparison.
+One product across basic consumers, autonomous agents, developers, organizations and institutions. The user controls its own worker and its own keys, checkpoints, password-vault records and policies. The colony website serves the browser entry point, software distribution and public API specification. Each customer provides its own private authorization server and HTTPS domain.
 
-## Buyer map
+The universal control plane is the CLI. Temporary web links are the human-facing interaction surface: enroll a FIDO key, phone passkey or dice-derived factor, or approve a particular operation. An agent uses the same policy through a signed HTTP API. Institutions express additional limits as finite auditable policy graphs.
 
-First integrators:
-1. Agent platforms and tool vendors that need constrained machine actions with proof of exact intent.
-2. Bitcoin wallet teams, treasury/custody providers and PSBT tools with painful offline approvals and complex recovery.
-3. Password managers and enterprise IAM platforms that could embed our universal interface as a controlled extension.
-4. CI/build systems and device identity providers needing multi-party approvals for high-impact operations.
-5. Banks, fintechs and industrial platforms after protocol, legal and independent security qualification.
+## One price: $7 USD per month
 
-Individual end users are usually protected identities inside partner applications rather than direct contract customers. A million protected identities through a handful of OEM contracts is a different target from a million paying organizations. The latter would require enormous independently demonstrated distribution and operational capacity.
+**$7 USD/month per operator installation**, with identical functional scope and no feature tiers, per-device charges, per-agent charges, or metered signature add-ons. All available personal, agent, organization, institutional, password-manager and signer features are included. Operator pays separately for its own computing and network infrastructure, and for third-party services it elects to integrate.
 
-## Proposed USD commercial model (NOT LIVE)
+Payment enforcement is not yet implemented. The public download currently installs a preview at no charge; do not state that checkout is live, payments have settled or institution deployment is audited. A future payment receipt can be verified locally using public payment-validation keys without an account or hosted credential vault. Payment metadata is separate from cryptographic authority and carries no permission to sign.
 
-- **Individual / offline verifier:** $0, local verification and low-value sandbox, no live value-bearing threshold signing promise.
-- **Developer:** $49/month per organization for up to 10k authorized sign operations; $0.005 extra.
-- **Team:** $299/month, up to 100k operations; $0.003 extra; configurable human/agent permissions and audit export.
-- **Platform/OEM:** $1,999/month, up to 1m operations plus integration minimum; tiered overage by volume, dedicated tenant policies.
-- **Enterprise/self-hosted:** from $5,000/month plus audited deployment and signer-infrastructure cost. One-time migrations/integrations priced separately.
-- **Open verifier / common schemas:** published for independent verification with permission from owner. This private repository is not itself an open-source release.
+The previous $49/$299/$1,999/$5,000-tier price proposal is retired. All product and company cursors should use $7/month only.
 
-Example **arithmetical scenarios, not forecasts**: 100 Developer organizations produce $4,900 monthly base; 20 Teams produce $5,980; 10 Platform contracts produce $19,990. Combined base $30,870/month before usage and cost. One million protected identities from 10 platforms averaging 100k each can produce as little as $19,990/month on the quoted platform base, not $49m in consumer subscriptions. Validate host, cryptographic ceremony, bandwidth and human support cost before adopting prices.
+## Replacing password managers
 
-## Fastest defensible sequence
+pricklypair must mature into a full password manager, not an auxiliary unlock button. Product requirements: audited encrypted local vault, secure password generator, import/export, browser extension and autofill, TOTP/HOTP support, passkey management where supported by platform interfaces, credential changes, recovery, audit trail and local or customer-owned sync. The same CLI exposes every action, with human web flows consuming a small subset. Client-side decryption and true key isolation are fundamental boundaries.
 
-**Gate A:** stand up a zero-value agent and Bitcoin Core regtest demonstrator using a production-reviewed cryptographic library across 3 actual independent signing hosts; restore and revoke from different devices.
-**Gate B:** a third-party parser finds at least one signed-operation mismatch that an ordinary threshold policy accepted, or establish what extra benefit the seam provides. Publish raw reproducible evidence.
-**Gate C:** get three technical design partners to run adversarial pilots with zero real assets.
-**Gate D:** first paid organization chooses a narrow controlled integration; record approval, agreement, stable operation and settled payment.
-**Gate E:** distribute OEM SDK and local verifier via agents, wallet tooling and password-manager partner extensions. Count organizations, protected users, attempted actions, accepted actions and denial reasons in distinct metrics.
+Present development source: physical checkpoint enrollment, conditional multi-factor policies, agent key-bound delegation, local authorization receipts and an experimental AES-256-GCM encrypted JSON vault with explicit X25519 sealed export. **Password generation/autofill, provider login adapters, TOTP, vault backup/recovery, actual FIDO hardware acceptance and independent auditing remain open.** Release pages must maintain this distinction.
 
-A 30-day target of one million protected identities is a *stretch scenario* gated on major distribution partners and actual activation evidence. It is not a sales forecast.
+## Agent distribution loop
 
-## Practical pitch
+1. A terminal or agent installs software from colony.technology. No signup.
+2. An operator initializes a self-hosted worker and shares one temporary enrollment URL.
+3. The recipient selects a FIDO key, device passkey or dice-derived checkpoint. The operator approves the new checkpoint.
+4. An agent creates its own Ed25519 key, and the operator issues an exact delegation request bound to that key and a finite condition graph.
+5. The operator approves the delegation with a physical checkpoint once.
+6. The agent operates independently within expiry, audience, resource, environment claim, amount and quota limits. Every request is uniquely signed and replay protected. The operator may revoke at any time.
+7. Real target-service login, credential brokering and browser management require adapters; a local allow receipt alone is not an external login.
 
-'Keep your existing wallets, devices and password managers. pricklypair gives each person or agent one call to request an operation. Independent signing participants verify the exact effect, check their permission graph, and return a standard signature plus a receipt anyone can check. Your security boundary becomes an independently operated cryptographic quorum, with the same interface across applications.'
+## Buyers
+
+Individuals: replace password and authenticator friction through one permission interface once vault and browser integration are complete.
+
+Advanced users: self-hosted CLI, configurable physical roots, agent delegation, recovery, multiple independent keys, zero-signup worker.
+
+Developers/agent platforms: installation and signed APIs, scoped delegation instead of giving every agent an API key or password.
+
+Enterprises/institutions: explicit machine attestations, nested conditional policy, segregation of duties, trusted decoders, revocation, logs, customer-owned runtime and internal deployment. Third-party security review and compliance depend on target jurisdiction and service.
+
+## Market execution gates
+
+A: confirm the real FIDO and iPhone enrollment against an authenticated permanent domain, restart/recovery and browser E2E.
+
+B: ship a local encrypted password vault, controlled secret use and password-generation CLI; then browser/TOTP integration and recovery.
+
+C: connect the signed agent delegation envelope to one actual target service with sender-constrained sessions and no broad reusable password exposure.
+
+D: implement institutional policy audits and host/agent attestation, separate signer roles and independent receipt verification.
+
+E: make a $7/month payment flow that does not create an account or centrally host credentials, with locally validated proof of purchase.
+
+One million protected identities in 30 days is a distribution hypothesis, separate from installed workers, billable installations and observed active accounts. Track actual receipts and use records.

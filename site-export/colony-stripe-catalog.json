@@ -1,0 +1,12 @@
+{
+  "account": "acct_1QEF71AkhAbikXo1",
+  "company": "colony.technology",
+  "product_id": "prod_Vfju4dbEtekJu1",
+  "price_id": "price_1UeOQQAkhAbikXo1BsGantnn",
+  "amount_usd_monthly": 7,
+  "mode": "live",
+  "productCreated": true,
+  "priceCreated": true,
+  "charged_customers": 0,
+  "checkout_enabled": false
+}

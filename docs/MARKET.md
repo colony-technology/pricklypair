@@ -20,15 +20,13 @@
 
 These prices describe different billing units and trust models; they are anchors, not interchangeable service quotes.
 
-## Proposed USD launch pricing, NOT LIVE
+## pricklypair product price: $7 USD/month
 
-- **Research/SDK:** free, unlimited local receipt verification, sandbox-only educational key groups and sample workflows.
-- **Developer:** $49/month, 10,000 successful production signatures included; $0.005/signature afterward. One independent policy profile; development support.
-- **Team:** $299/month, 100,000 successful signatures included; $0.003/signature afterward. Multiple policies, audit export and standard SLA target.
-- **Platform:** $1,999/month, 1,000,000 signatures included; custom volume excess. Dedicated policy versioning and reseller/OEM support.
-- **Enterprise/self-hosted:** from $5,000/month plus infrastructure/onboarding, with individually contracted dedicated signers, private network and policy audit. Actual price requires costing, compliance review and a signed agreement.
+**One price, one complete product.** $7 USD/month per operator installation, same feature scope for personal, agent, professional, enterprise and institutional use. No feature tiers, per-device or per-agent add-ons, or per-signature charges. Self-hosted infrastructure and third-party provider fees remain the operator's responsibility.
 
-The free verifier supports viral adoption and independent checking. Charge for *independent authorization and signed operations*, not for reading a certificate. Never charge for failed signings caused by a pricklypair service error. This catalog is a hypothesis until hosting economics and customer conversations support it.
+The owner replaced the previous multi-tier pricing concept on 2026-11-21. The public installer presently delivers an experimental release without a functioning payment checkout. Billing will require a customer-independent receipt verification protocol; no paid license has been sold or issued through this release.
+
+See `docs/GO-TO-MARKET.md` for the full product and launch acceptance gates. The intended scope includes replacing standalone password managers with local encrypted vault, password generation, passkeys, TOTP, autofill, account recovery and password-free agent credentials. Current implementation adds an experimental encrypted local JSON vault and optional recipient-sealed export to checkpoint enrollment and agent authorization; browser autofill, provider adapters, auditable recovery and production hardening remain open.
 
 ## Route to a million protected identities
 
