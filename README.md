@@ -1,3 +1,9 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/mark-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/mark.svg">
+  <img alt="pricklypair" src="assets/mark.svg" width="112">
+</picture>
+
 # pricklypair
 
 `npx pricklypair` · `brew install colony-technology/tap/pricklypair`
