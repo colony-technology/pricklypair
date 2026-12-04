@@ -75,3 +75,12 @@ Run `npm test` for two complete HTTP journeys, and `node test/browser-journey.mj
 A production version requires reviewed FROST/DKG or equivalent protocol-compatible threshold signing, independent signer hosts, raw transaction decoders with source-bound equality checks, secure hardware/OS integration where required, a recovery process, a full adversarial assessment, real signature verification and independent pilot acceptance.
 
 Current status: **public research and executable self-hosted developer preview; no production signing security certification, no verified revenue, and no completed physical-device acceptance.** This README is the source of truth for product scope. See CURRENT.md for the next cursor.
+
+## Connected Stack
+
+- **minefield** (keyless `WOTS-SHA256`, autonomous agent grants, organizational BIP 360 `P2MR` governance, and BIP v0.4.1): `https://github.com/colony-technology/minefield`
+- **particleaccelerator** (Softspace v2 Metal and CUDA virtual particle ASICs): `https://github.com/colony-technology/particleaccelerator`
+- **httpc** (conjugate state transfer and `4,096`-byte air-gap envelopes, v0.3.0): `https://github.com/colony-technology/httpc`
+- **softspace** (IETF `draft-lmtlssss-softspace-00`, Zenodo DOI `10.5281/zenodo.24782017`): `https://github.com/colony-technology/softspace`
+- **aquarius** (Paper 1.9.0, `159` Lean 4.35.0 proofs across `19` modules, DOI `10.5281/zenodo.24807975`): `https://github.com/aquariuslab/aquarius`
+
