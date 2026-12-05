@@ -69,7 +69,7 @@ The operator controls both modes. No implicit credential export occurs in the pr
 
 ## Threat model
 
-An attacker who copies public session metadata cannot authorize without the required physical witness or private agent key. Once a grant is activated, compromise of that **agent key** permits use within its remaining scope until expiry or revocation. A compromised worker could issue dishonest receipts or change policy; real trust-independent verification requires signer attestations and auditable policy roots. A compromised target service has separate consequences.
+An nonconforming peer who copies public session metadata cannot authorize without the required physical witness or private agent key. Once a grant is activated, compromise of that **agent key** permits use within its remaining scope until expiry or revocation. A compromised worker could issue dishonest receipts or change policy; real trust-independent verification requires signer attestations and auditable policy roots. A compromised target service has separate consequences.
 
 Physical checkpoint approval, fresh signatures, permission policy and transport/source validation must form one complete verified journey. A URL or a local JSON receipt alone is not the security proof.
 

@@ -132,7 +132,7 @@ func execute() throws {
                               operationHash: opHash, witnesses: [proof], now: 1_800_000_000)
     }
     try expectDenied("other receiver cannot take a public coordinate") {
-        _ = try socket.accept(coordinate, receiver: "session:attacker",
+        _ = try socket.accept(coordinate, receiver: "session:nonconforming peer",
                               operationHash: opHash, witnesses: [], now: 1_800_000_000)
     }
     try expectDenied("wrong operation") {

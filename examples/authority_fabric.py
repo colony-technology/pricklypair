@@ -305,7 +305,7 @@ def example_journey() -> dict:
     for i, attempt in enumerate(failures, 1):
         try:
             p.authorize(**attempt)
-            raise AssertionError(f"adversarial case {i} was accepted")
+            raise AssertionError(f"negative-control case {i} was accepted")
         except Reject:
             passed[f"reject_{i}"] = True
     # The involution has no fixed point in the finite index ring.

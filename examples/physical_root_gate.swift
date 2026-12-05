@@ -197,7 +197,7 @@ func run() throws {
              groups: ["wallet"], approvals: [approveOwner, approveFinance],
              now: 1_800_000_000)
     }
-    try mustReject("malicious intent mismatch") {
+    try mustReject("nonconforming intent mismatch") {
         _ = try verifier.verify(effect: request, expectedIntentDigest: "changed-intent",
                                 groups: ["wallet"], approvals: [approveOwner, approveFinance],
                                 now: 1_800_000_000)
@@ -221,12 +221,12 @@ func run() throws {
              now: 1_800_000_000)
     }
     // Wrong token's signature, even with a valid tokenID.
-    let forged = Approval(tokenID: owner.id, challenge: challenge,
+    let invalid = Approval(tokenID: owner.id, challenge: challenge,
                           signature: approveFinance.signature)
     var cleanVerifier = DeviceRegistry(publicKeys: verifier.publicKeys, groups: verifier.groups)
-    try mustReject("signature forgery by another device") {
+    try mustReject("signature invalid proof by another device") {
         _ = try cleanVerifier.verify(effect: request, expectedIntentDigest: operationDigest,
-            groups: ["wallet"], approvals: [forged, approveFinance], now: 1_800_000_000)
+            groups: ["wallet"], approvals: [invalid, approveFinance], now: 1_800_000_000)
     }
     try mustReject("expired operation") {
         _ = try cleanVerifier.verify(effect: request, expectedIntentDigest: operationDigest,

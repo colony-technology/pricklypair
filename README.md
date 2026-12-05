@@ -35,7 +35,7 @@ Each tenant can register arbitrarily many separately scoped key groups. Nested p
 - [docs/BITCOIN-BIP.md](docs/BITCOIN-BIP.md): Taproot/PSBT compatibility, signer rules and possible future BIP
 - [docs/API.md](docs/API.md): versioned API contract and current self-hosted endpoints
 - [docs/AGENT-DELEGATION.md](docs/AGENT-DELEGATION.md): physical approval, key-bound agent delegation, conditional policies, bounded autonomous operation and revocation
-- [docs/THREAT-MODEL.md](docs/THREAT-MODEL.md): assumptions and adversarial gates
+- [docs/THREAT-MODEL.md](docs/THREAT-MODEL.md): assumptions and negative-control gates
 - [docs/MARKET.md](docs/MARKET.md): first-party competitor evidence and price anchors
 - [docs/GO-TO-MARKET.md](docs/GO-TO-MARKET.md): buyers, offers and 30-day distribution gates
 - [examples/authority_fabric.py](examples/authority_fabric.py): executable multi-key authority fixture
@@ -54,7 +54,7 @@ Each tenant can register arbitrarily many separately scoped key groups. Nested p
 
 ## Observed reference execution
 
-Run `python3 examples/authority_fabric.py`. The in-repository model passes 4 separate key groups, 2 individual authorizations, 1 atomic two-key authorization, 6 adversarial rejection cases, distinct-actor quorum enforcement and 2,728 exact mirror-index involution checks. It emits **no cryptographic signature**; signer approvals are simulated inputs. An earlier Chat research note described 450 toy finite-field signatures, but its executable and receipt were not reproduced in this repository; those historical numbers are excluded from the current acceptance record.
+Run `python3 examples/authority_fabric.py`. The in-repository model passes 4 separate key groups, 2 individual authorizations, 1 atomic two-key authorization, 6 negative-control rejection cases, distinct-actor quorum enforcement and 2,728 exact mirror-index involution checks. It emits **no cryptographic signature**; signer approvals are simulated inputs. An earlier Chat research note described 450 toy finite-field signatures, but its executable and receipt were not reproduced in this repository; those historical numbers are excluded from the current acceptance record.
 
 ## Research receipt: public synchronization and quantum access
 
@@ -72,7 +72,7 @@ Run `npm test` for two complete HTTP journeys, and `node test/browser-journey.mj
 
 ## Product gate
 
-A production version requires reviewed FROST/DKG or equivalent protocol-compatible threshold signing, independent signer hosts, raw transaction decoders with source-bound equality checks, secure hardware/OS integration where required, a recovery process, a full adversarial assessment, real signature verification and independent pilot acceptance.
+A production version requires reviewed FROST/DKG or equivalent protocol-compatible threshold signing, independent signer hosts, raw transaction decoders with source-bound equality checks, secure hardware/OS integration where required, a recovery process, a full negative-control assessment, real signature verification and independent pilot acceptance.
 
 Current status: **public research and executable self-hosted developer preview; no production signing security certification, no verified revenue, and no completed physical-device acceptance.** This README is the source of truth for product scope. See CURRENT.md for the next cursor.
 

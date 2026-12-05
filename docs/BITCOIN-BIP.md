@@ -18,7 +18,7 @@ BIP 327 is n-of-n. FROST permits t-of-n, but a Bitcoin-compatible ciphersuite an
 
 Accept a PSBT byte buffer, wallet descriptor and policy set. Independently parse inputs (prevouts/amounts, scripts, sequences, network), outputs (addresses/scripts, amounts), change policy, permitted fee budget, sighash modes, and ordering. Select the registered tenant key group and epoch. The north view expresses intended recipients and limits; the south view is reconstructed by an independent PSBT decoder, not a copy of the north JSON. Both views must bind to the exact PSBT hash or standardized finalized signing digest. Signers inspect actual selected sighashes and separately authorize all outputs. On a valid quorum, return signed PSBT plus receipt; do not broadcast unless there is a separately authorized broadcast action.
 
-Compatibility and safety gates: Bitcoin Core regtest and wallet PSBT fixtures; BIP-340 verification; descriptor key path; test vector coverage; funding and spend across restarts; fees, replacement and change; poisoned UTXO input; wrong network; unknown proprietary fields; PSBT merge and replay; independent same-tx parsing. No mainnet key migration until audited.
+Compatibility and safety gates: Bitcoin Core regtest and wallet PSBT fixtures; BIP-340 verification; descriptor key path; test vector coverage; funding and spend across restarts; fees, replacement and change; corrupted UTXO input; wrong network; unknown proprietary fields; PSBT merge and replay; independent same-tx parsing. No mainnet key migration until audited.
 
 ## Potential BIP
 

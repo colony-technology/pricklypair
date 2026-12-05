@@ -2,7 +2,7 @@
 
 ## Physical objective
 
-A caller can obtain a cryptographic signature over an authorized message without a physical network air gap and without giving a complete private signing scalar to the API service or any individual signer. This security objective needs independent signer failure domains, threshold cryptography, authenticated requests, policies, nonce persistence, and an adversary budget below the signing threshold.
+A caller can obtain a cryptographic signature over an authorized message without a physical network air gap and without giving a complete private signing scalar to the API service or any individual signer. This security objective needs independent signer failure domains, threshold cryptography, authenticated requests, policies, nonce persistence, and an nonconforming peer budget below the signing threshold.
 
 The research adds a **semantic seam**: agreement between a caller's description of what should happen and an independent decoder's description of what the signed bytes will actually do.
 
@@ -38,7 +38,7 @@ Standard: https://www.rfc-editor.org/rfc/rfc9591.html . Use the Zcash Foundation
 
 A signature alone answers whether a private key authorized particular bytes. A **semantic seam** answers whether the authorized bytes encode the intended operation, as witnessed by independent observers. It can detect a compromised coordinator swapping the recipient, token contract, build artifact, command or model endpoint **if** the decoders and policies are genuinely independent, the observation set includes all relevant effects, and signing nodes verify the seam themselves.
 
-This is application-level authorization assurance. A malicious signing quorum, identical software bugs on both sides or an incorrect observation model can defeat it. Mirror geometry makes the correspondence regular and formally checkable; its standalone secrecy gain is zero.
+This is application-level authorization assurance. A nonconforming signing quorum, identical software bugs on both sides or an incorrect observation model can defeat it. Mirror geometry makes the correspondence regular and formally checkable; its standalone secrecy gain is zero.
 
 ## Riemann hypothesis adjudication
 

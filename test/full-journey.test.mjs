@@ -74,7 +74,7 @@ async function runJourney() {
     const health = await call('/api/health');
     assert.equal(health.code, 200);
     assert.equal(health.body.webauthn_enrollment, true);
-    const crossOrigin = await call('/api/health', 'GET', null, { Origin: 'https://attacker.example' });
+    const crossOrigin = await call('/api/health', 'GET', null, { Origin: 'https://untrusted-origin.example' });
     assert.equal(crossOrigin.code, 403);
     outcomes.local_worker_online = true;
     outcomes.cross_origin_denied = true;

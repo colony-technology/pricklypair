@@ -58,16 +58,16 @@ The same policy thus produces two independent operating envelopes: how many phys
 - A device-bound security key can be one required root. Hardware key isolation and user-presence controls are device-specific certified properties to verify.
 - An iPhone passkey is a separately scoped WebAuthn credential. Depending on its implementation, a passkey can be device-bound or synchronized; do not assume a synced passkey is a nonexportable physical token.
 - A die-generated phrase is a recovery/signing witness, **not public coordination data**. Publishing it can compromise any authority directly derived from it. Use a high-entropy witness and an appropriate protocol such as a reviewed augmented PAKE where password authentication is needed; never use raw or unsalted hash publication to claim non-leakage.
-- Quantum-only hardware witness is a future interface whose non-clonability is potentially physical rather than computational. Its issuance, storage, refresh and verification need real quantum apparatus and a specific adversary theorem.
+- Quantum-only hardware witness is a future interface whose non-clonability is potentially physical rather than computational. Its issuance, storage, refresh and verification need real quantum apparatus and a specific nonconforming peer theorem.
 - A company may choose 1-of-1, 2-of-3, or nested policies such as (owner AND phone) OR (two independent recovery trustees AND expiry delay). Compromise and availability bounds change with that choice.
 
 ## 5. Explicit impossibility and security theorem targets
 
-**Public-only impossibility:** if every input needed to authorize is in a freely copyable classical public transcript, an adversary with a copy can execute the same acceptance procedure. Thus some authorization witness must remain outside that transcript, or depend on a fresh interactive resource/constraint inaccessible to that adversary. This is the core reason the public state and private witness must be different types.
+**Public-only impossibility:** if every input needed to authorize is in a freely copyable classical public transcript, an nonconforming peer with a copy can execute the same acceptance procedure. Thus some authorization witness must remain outside that transcript, or depend on a fresh interactive resource/constraint inaccessible to that nonconforming_peer. This is the core reason the public state and private witness must be different types.
 
-**Candidate security theorem:** for a set of independent, nonexportable authenticators using an EUF-CMA secure signature scheme, distinct domain/session-bound challenges, complete effect decoding, correct policy enforcement and atomic nonce consumption, a network adversary holding only arbitrary public state coordinates cannot authorize a new session without forging at least one missing witness or obtaining authorized signing responses from enough authenticators.
+**Candidate security theorem:** for a set of independent, nonexportable authenticators using an EUF-CMA secure signature scheme, distinct domain/session-bound challenges, complete effect decoding, correct policy enforcement and atomic nonce consumption, a network nonconforming peer holding only arbitrary public state coordinates cannot authorize a new session without forging at least one missing witness or obtaining authorized signing responses from enough authenticators.
 
-Formal security would need compositional proof against chosen-message queries, malicious verifier sockets, adaptive corruption, compromised operating systems, relay races, phishing, credentials copied from synced devices, and implementation faults. The current reference fixtures do not establish this theorem.
+Formal security would need compositional proof against chosen-message queries, nonconforming verifier sockets, adaptive corruption, compromised operating systems, relay races, phishing, credentials copied from synced devices, and implementation faults. The current reference fixtures do not establish this theorem.
 
 ## 6. The quantum research track
 
@@ -92,7 +92,7 @@ See `docs/QUANTUM-AUTHORITY.md`.
 `swift examples/public_sync_socket.swift` (macOS CryptoKit) returned:
 - public synchronization bytes: 467; byte-identical published copy;
 - 3 simulated token principals with two valid Ed25519 signatures required;
-- 11 denied situations: public-only copy; incomplete quorum; wrong receiver; wrong effect; absence of physical presence; missing user confirmation; duplicate factor; factor-substitution forgery; wrong session challenge; expiration; replay;
+- 11 denied situations: public-only copy; incomplete quorum; wrong receiver; wrong effect; absence of physical presence; missing user confirmation; duplicate factor; factor-substitution invalid proof; wrong session challenge; expiration; replay;
 - verifier contained zero private signing keys; one accepted operation-bound session;
 - result `PASS`, accepted digest `cc08c82d5fe9af2968497c4f4914324507bdec9d90b22effc8b2cf7091ff3bb4`.
 
